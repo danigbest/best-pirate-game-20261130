@@ -24,8 +24,25 @@
 - `node --check` passes on all 8 game modules.
 - Headless playtest (patchright + local server): no console errors;
   Enter starts the game, sailing + steering + Space/click broadside work,
-  cannonballs decrease, timer advances.
-- `MAKEFUN_OUTPUT_DIR` runs of main.ts: (filled in at verification time)
+  cannonballs decrease 60 -> 55 after one broadside, timer advances.
+- `MAKEFUN_OUTPUT_DIR` runs of main.ts (Node 24.22.1): both exit 0;
+  outputs byte-identical (`diff -r` IDENTICAL; dossier.json sha256
+  bb5b8a53e7bb26a9fe84baafea44d996d22a7c627743ed16d881ea82f1445344 on both
+  runs). dossier.json 336,714 bytes, keys cover/images/schema/text.
+- Gate checks: game/ = 9 files, 50,048 bytes (cap 993 files / 48 MiB);
+  index.html 917 bytes; screenshots 4x JPEG 1280x480, 48,927–56,648 bytes
+  each (cap 256 KiB, 1280x480); dossier 336,714 bytes (cap 1.5 MiB).
+- Screenshots visually checked: start (title + ship + enemy + arc),
+  play (broadside arc + balls in flight + sinking enemy), trade (Port
+  Haven + cargo sale), end (game over + stats). All show the crew/cargo
+  panel and the charted sea.
+- GitHub commit (text files): a6f67cba508eb2c36b60e3ff7b0f2acee010e302
+  (branch main). All 17 text files verified present via the GitHub API
+  with matching sizes.
+- STILL NEEDED before submit: the 4 screenshots are BINARY and cannot
+  go through push-files — they must be uploaded to screenshots/ in the
+  repo via the browser. The submit commit will therefore differ from the
+  text-only commit above; use the final commit SHA after the upload.
 
 ## Submissions
 
